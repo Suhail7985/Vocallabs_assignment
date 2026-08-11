@@ -1,0 +1,9 @@
+{
+  "name": "vocallabs-nhost-functions",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@vocallabs/workflow-engine": "file:../backend/workflow-engine",
+    "zod": "^3.24.2"
+  }
+}

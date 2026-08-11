@@ -1,0 +1,30 @@
+{
+  "name": "vocallabs-workflow-builder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-tenant AI workflow builder (Nhost + Hasura + PostgreSQL + Next.js)",
+  "workspaces": [
+    "apps/web",
+    "backend/workflow-engine",
+    "backend/functions",
+    "tests"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/web",
+    "build": "npm run build --workspace=apps/web",
+    "test": "npm run test --workspace=tests",
+    "test:unit": "npm run test:unit --workspace=tests",
+    "lint": "npm run lint --workspace=apps/web",
+    "typecheck": "npm run typecheck --workspace=apps/web && npm run typecheck --workspace=backend/workflow-engine"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "dependencies": {
+    "graphql": "16.10.0"
+  }
+}

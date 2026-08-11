@@ -1,0 +1,47 @@
+[global]
+
+[hasura]
+version = 'v2.36.1'
+adminSecret = 'nhost-admin-secret'
+settings.corsDomain = ['*']
+settings.devMode = true
+settings.enableAllowList = false
+settings.enableConsole = true
+settings.enableRemoteSchemaPermissions = false
+settings.enabledAPIs = ['metadata', 'graphql', 'pgdump', 'config']
+
+[[hasura.jwtSecrets]]
+type = 'HS256'
+key = 'nhost-jwt-secret-change-in-production-min-32-chars'
+
+[graphql]
+disablePermissions = false
+
+[functions]
+node.version = 20
+
+[auth]
+version = '0.36.0'
+
+[auth.redirections]
+clientUrl = 'http://localhost:3000'
+allowedUrls = ['http://localhost:3000', 'https://*.vercel.app']
+
+[auth.method.emailPassword]
+emailVerificationRequired = false
+hibpEnabled = false
+passwordMinLength = 8
+
+[auth.session]
+accessTokenExpiresIn = 900
+refreshTokenExpiresIn = 2592000
+
+[postgres]
+version = '14-20240424-1'
+
+[storage]
+version = '0.6.1'
+
+[observability]
+[observability.grafana]
+adminPassword = 'grafana-admin'

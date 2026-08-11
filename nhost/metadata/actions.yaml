@@ -1,0 +1,46 @@
+actions:
+  - name: triggerWorkflowRun
+    definition:
+      kind: synchronous
+      handler: '{{ACTION_BASE_URL}}/triggerWorkflowRun'
+      forward_client_headers: true
+      headers:
+        - name: x-hasura-action
+          value: triggerWorkflowRun
+      timeout: 120
+    permissions:
+      - role: user
+    comment: Authenticated manual workflow trigger with org/role/quota checks
+  - name: approveStep
+    definition:
+      kind: synchronous
+      handler: '{{ACTION_BASE_URL}}/approveStep'
+      forward_client_headers: true
+      headers:
+        - name: x-hasura-action
+          value: approveStep
+      timeout: 120
+    permissions:
+      - role: user
+    comment: Approve a paused approval_gate step and resume execution
+  - name: webhookTrigger
+    definition:
+      kind: synchronous
+      handler: '{{ACTION_BASE_URL}}/webhookTrigger'
+      forward_client_headers: false
+      timeout: 120
+    permissions:
+      - role: user
+      - role: anonymous
+    comment: Secure webhook trigger validated by per-trigger secret
+custom_types:
+  enums: []
+  input_objects:
+    - name: TriggerWorkflowRunInput
+    - name: ApproveStepInput
+    - name: WebhookTriggerInput
+  objects:
+    - name: TriggerWorkflowRunOutput
+    - name: ApproveStepOutput
+    - name: WebhookTriggerOutput
+  scalars: []

@@ -1,0 +1,7 @@
+function:
+  name: release_quota_on_failure
+  schema: public
+configuration:
+  custom_root_fields: {}
+  exposed_as: mutation
+permissions: []

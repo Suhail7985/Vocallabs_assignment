@@ -1,0 +1,28 @@
+table:
+  name: organization_usage_this_month
+  schema: public
+object_relationships:
+  - name: organization
+    using:
+      manual_configuration:
+        remote_table:
+          name: organizations
+          schema: public
+        insertion_order: null
+        column_mapping:
+          organization_id: id
+select_permissions:
+  - role: user
+    permission:
+      columns:
+        - organization_id
+        - quota_limit
+        - quota_used
+        - quota_period_start
+        - quota_remaining
+        - completed_runs_this_month
+      filter:
+        organization:
+          org_members:
+            user_id:
+              _eq: X-Hasura-User-Id

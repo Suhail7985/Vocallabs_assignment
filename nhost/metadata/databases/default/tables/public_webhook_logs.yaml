@@ -1,0 +1,28 @@
+table:
+  name: webhook_logs
+  schema: public
+select_permissions:
+  - role: user
+    permission:
+      columns:
+        - id
+        - org_id
+        - workflow_id
+        - trigger_id
+        - request_id
+        - status_code
+        - success
+        - error
+        - created_at
+      filter:
+        _or:
+          - org_id:
+              _is_null: true
+          - organization:
+              org_members:
+                user_id:
+                  _eq: X-Hasura-User-Id
+object_relationships:
+  - name: organization
+    using:
+      foreign_key_constraint_on: org_id
