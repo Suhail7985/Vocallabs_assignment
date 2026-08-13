@@ -10,8 +10,10 @@ import { useToast } from '@/components/ui/toast';
 export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
   const router = useRouter();
   const { push } = useToast();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState(
+    mode === 'login' ? 'owner-a@demo.local' : ''
+  );
+  const [password, setPassword] = useState(mode === 'login' ? 'ChangeMe123!' : '');
   const {
     signInEmailPassword,
     isLoading: signingIn,
