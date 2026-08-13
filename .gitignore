@@ -1,20 +1,39 @@
+# Dependencies & build
 node_modules/
 .next/
 dist/
 build/
 .turbo/
 coverage/
+*.tsbuildinfo
+
+# ---------------------------------------------------------------------------
+# Secrets — NEVER commit real values
+# Templates (.env.example) are allowed; everything else with secrets is blocked
+# ---------------------------------------------------------------------------
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+!**/.env.example
+
+# Common credential / key files
+*.pem
+*.p12
+*.key
+credentials.json
+**/credentials.json
+service-account*.json
+**/secrets/
+.secrets/
+
+# Local tooling / deploy
+.vercel
+.nhost/
+.idea/
+.vscode/
 *.log
 .DS_Store
 Thumbs.db
-.vercel
-.nhost/
-*.tsbuildinfo
-apps/web/.env.local
-backend/functions/.env
-.idea/
-.vscode/
+
+# Docs stay tracked
 !docs/
