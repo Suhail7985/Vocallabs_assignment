@@ -1,22 +1,25 @@
-# Vercel Option B — deploy from repository root (not apps/web)
+# Vercel deploy — monorepo (`apps/web`)
 
-## Vercel project settings
+Next.js lives in `apps/web`. Vercel must use that folder as the project root, or it looks for `.next` in the wrong place.
 
-1. Import GitHub repo
-2. **Root Directory:** leave as **`.`** (repository root) — do NOT pick `apps` or `apps/web`
-3. Vercel should read `/vercel.json` automatically
-4. Leave **Output Directory** empty in the dashboard (Next.js manages this; do not set `apps/web/.next`)
+## Required Vercel project settings
 
-## Expected build settings (from vercel.json)
+1. **Settings → General → Root Directory** → set to **`apps/web`** (not `.`)
+2. **Output Directory** → leave **empty**
+3. Framework → Next.js (auto)
+
+`apps/web/vercel.json` then runs install/build from the monorepo root so `@vocallabs/workflow-engine` resolves.
 
 | Setting | Value |
 |---|---|
-| Install Command | `npm install` |
-| Build Command | `npm run build --workspace=web` |
-| Framework | Next.js |
-| Output Directory | *(empty / default)* |
+| Root Directory | `apps/web` |
+| Install Command | `cd ../.. && npm install` |
+| Build Command | `cd ../.. && npm run build --workspace=web` |
+| Output Directory | *(empty)* |
 
-## Environment variables (Vercel → Settings → Environment Variables)
+After changing Root Directory, click **Redeploy**.
+
+## Environment variables
 
 ```
 NEXT_PUBLIC_NHOST_SUBDOMAIN=gnljtjxsuqjbqxunmyww
@@ -29,26 +32,21 @@ NEXT_PUBLIC_APP_URL=https://YOUR-PROJECT.vercel.app
 
 HASURA_GRAPHQL_ADMIN_SECRET=<your secret>
 HASURA_GRAPHQL_ENDPOINT=https://gnljtjxsuqjbqxunmyww.graphql.ap-south-1.nhost.run/v1
-LLM_PROVIDER=stub
-LLM_API_KEY=
+LLM_PROVIDER=groq
+LLM_API_KEY=<your key>
 LLM_MODEL=llama-3.3-70b-versatile
+LLM_TIMEOUT_MS=30000
 ```
-
-After first deploy, update `NEXT_PUBLIC_APP_URL` to the real Vercel URL and redeploy.
 
 ## After deploy
 
-1. **Nhost → Auth → Settings**
-   - Client URL = `https://YOUR-PROJECT.vercel.app`
-   - Add same URL to allowed redirects
+1. **Nhost → Auth → Settings** — Client URL + allowed redirects = your Vercel URL  
+2. Update `NEXT_PUBLIC_APP_URL` to the real URL and redeploy once  
 
-2. **Register Hasura Actions** (optional — UI already calls `/api/actions/*` on Vercel):
-   ```bash
-   ACTION_BASE_URL=https://YOUR-PROJECT.vercel.app/api/actions node scripts/register-hasura-actions.mjs
-   ```
+## Common errors
 
-3. Test login on the live URL
-
-## Common failure: apps/web missing on GitHub
-
-If the build says `Could not identify Next.js version` and `Failed to fetch one or more git submodules`, `apps/web` was committed as a nested git repo / submodule. It must be normal files in the monorepo (no `apps/web/.git`).
+| Error | Fix |
+|---|---|
+| `.next` was not found at `/vercel/path0/.next` | Set Root Directory to `apps/web` |
+| Could not identify Next.js version / submodule | Ensure `apps/web` is real files in git (no nested `.git`) |
+| Login network / redirect errors | Set Nhost Auth URLs to the Vercel domain |
