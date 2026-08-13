@@ -2,9 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "installCommand": "npm install",
-  "buildCommand": "npm run build --workspace=apps/web",
-  "devCommand": "npm run dev --workspace=apps/web",
+  "buildCommand": "npm run build --workspace=web",
+  "devCommand": "npm run dev --workspace=web",
   "framework": "nextjs",
-  "outputDirectory": "apps/web/.next",
   "ignoreCommand": "git diff HEAD^ HEAD --quiet -- apps/web backend/workflow-engine package.json package-lock.json vercel.json"
 }

@@ -5,17 +5,16 @@
 1. Import GitHub repo
 2. **Root Directory:** leave as **`.`** (repository root) — do NOT pick `apps` or `apps/web`
 3. Vercel should read `/vercel.json` automatically
-4. Enable (if shown): **Include source files outside of the Root Directory in the Build Step**
-   - Required because `@vocallabs/workflow-engine` lives in `backend/workflow-engine`
+4. Leave **Output Directory** empty in the dashboard (Next.js manages this; do not set `apps/web/.next`)
 
 ## Expected build settings (from vercel.json)
 
 | Setting | Value |
 |---|---|
 | Install Command | `npm install` |
-| Build Command | `npm run build --workspace=apps/web` |
+| Build Command | `npm run build --workspace=web` |
 | Framework | Next.js |
-| Output Directory | `apps/web/.next` |
+| Output Directory | *(empty / default)* |
 
 ## Environment variables (Vercel → Settings → Environment Variables)
 
@@ -49,3 +48,7 @@ After first deploy, update `NEXT_PUBLIC_APP_URL` to the real Vercel URL and rede
    ```
 
 3. Test login on the live URL
+
+## Common failure: apps/web missing on GitHub
+
+If the build says `Could not identify Next.js version` and `Failed to fetch one or more git submodules`, `apps/web` was committed as a nested git repo / submodule. It must be normal files in the monorepo (no `apps/web/.git`).
